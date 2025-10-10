@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'mobile/landing_page_mobile.dart';
 import 'web/landing_page_web.dart';
 
@@ -14,7 +15,32 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Melissa\'s Portfolio',
-      theme: ThemeData(
+      theme: ThemeData.dark(
+        useMaterial3: true,
+      ).copyWith(
+        scaffoldBackgroundColor: const Color.fromARGB(255, 49, 41, 60),
+        cardTheme: CardThemeData(
+          color: const Color.fromARGB(255, 73, 62, 88),
+          margin: const EdgeInsets.all(16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          elevation: 10,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromARGB(255, 49, 41, 60),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          titleTextStyle: TextStyle(
+            color: Colors.white
+          ),
+        ),
+        textTheme: GoogleFonts.archivoTextTheme(
+          ThemeData.dark().textTheme,
+        ).apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white,
+        ),
       ),
       home: LayoutBuilder(builder: (context, constraints) {
         if (constraints.maxWidth > 800 ) {

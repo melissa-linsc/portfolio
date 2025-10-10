@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class TabsWeb extends StatefulWidget {
   final String title;
@@ -28,14 +27,14 @@ class _TabsWebState extends State<TabsWeb> {
         duration: const Duration(milliseconds: 200),
         curve: Curves.bounceInOut,
         style: isSelected
-          ? GoogleFonts.dmSerifDisplay(
-              color: Colors.pink,
+          ? TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              decorationColor: Colors.pinkAccent,
-            ) : GoogleFonts.dmSerifDisplay(
-              color: Colors.pinkAccent,
+              color: Colors.white,
+            )
+          : TextStyle(
               fontSize: 20,
+              color: Colors.white,
             ),
         child: Text(widget.title),
       ),

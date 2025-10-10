@@ -1,5 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:typewritertext/typewritertext.dart';
 import '../components/index.dart';
+
+class Project {
+  final String imagePath;
+  final String title;
+  final String description;
+
+  Project({required this.imagePath, required this.title, required this.description});
+}
 
 class LandingPageWeb extends StatefulWidget {
   const LandingPageWeb({super.key});
@@ -9,41 +18,80 @@ class LandingPageWeb extends StatefulWidget {
 }
 
 class _LandingPageWebState extends State<LandingPageWeb> {
+  List<String> tabs = ["Home", "About", "Projects", "Contact"];
+  List<String> skills = ["Flutter", "Typescript", "Vue", "Ubuntu Core"];
+  final List<Project> projects = [
+    Project(
+      imagePath: "assets/webL.png",
+      title: "Web Development",
+      description: "Web Development Project Description",
+    ),
+    Project(
+      imagePath: "assets/webL.png",
+      title: "Backend Development",
+      description: "Backend Development Project Description",
+    ),
+    Project(
+      imagePath: "assets/webL.png",
+      title: "Embedded Systems",
+      description: "Embedded Systems Project Description",
+    ),
+  ];    
   @override
   Widget build(BuildContext context) {
     var heightDevice = MediaQuery.of(context).size.height;
+    var widthDevice = MediaQuery.of(context).size.width;
+
+    final controller = TypeWriterController(text: 'Full-Stack Software Developer',
+      duration: const Duration(milliseconds: 80),
+    );
 
     return Scaffold(
       drawer: Drawer(),
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
         iconTheme: const IconThemeData(
           color: Colors.pinkAccent,
           size: 34,
         ),
         title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Spacer(flex: 3),
-            TabsWeb(title: "Home"),
-            Spacer(),
-            TabsWeb(title: "About"),
-            Spacer(),
-            TabsWeb(title: "Projects"),
-            Spacer(),
-            TabsWeb(title: "Contact"),
-            Spacer(),
+            TabsWeb(title: tabs[0]),
+            SizedBox(width: 40),
+            TabsWeb(title: tabs[1]),
+            SizedBox(width: 40),
+            TabsWeb(title: tabs[2]),
+            SizedBox(width: 40),
+            TabsWeb(title: tabs[3]),
           ],
         ),
       ),
       body: ListView(
         children: [
           // Landing Page
-          Container(
+          SizedBox(
             height: heightDevice - 56, // AppBar height
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Container(
+                  decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                    // boxShadow: [
+                    //   BoxShadow(
+                    //     color: Colors.pinkAccent.withValues(alpha: 0.5),
+                    //     blurRadius: 24,
+                    //     spreadRadius: 8,
+                    //   ),
+                    // ],
+                ),
+                child: CircleAvatar(
+                  radius: 140,
+                  backgroundColor: Colors.pinkAccent,
+                  backgroundImage: AssetImage('assets/avatar.png'),
+                  ),
+                ),
+                SizedBox(width: 80),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,22 +108,28 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                       padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                       child: Text("Hello, I'm"),
                     ),
-                    SizedBox(height: 15),
-                    Text("Melissa Lin", style: TextStyle(
-                      fontSize: 60,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.pinkAccent,
-                    )),
-                    Text("Full-Stack Software Developer", style: TextStyle(
-                      fontSize: 24,
-                      color: Colors.pinkAccent,
-                    )),
+                    SizedBox(height: 12),
+                    GradientText(
+                      'Melissa Lin',
+                    ),
+                    TypeWriter(
+                      controller: controller,
+                      builder: (context, value) {
+                        return TypeWriterWithCursor(
+                          text: value.text,
+                          style: TextStyle(
+                            fontSize: 24,
+                            color: Colors.pinkAccent,
+                          ),
+                        );
+                      }
+                    ),
                     SizedBox(height: 15),
                     Row (
                       children: [
                         Icon(Icons.email, color: Colors.pinkAccent),
                         SizedBox(width: 10),
-                        Text("melissa.lin@gmail.com", style: TextStyle(
+                        Text("melissa.linsc@gmail.com", style: TextStyle(
                           color: Colors.pinkAccent,
                         )),
                       ],
@@ -92,29 +146,161 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                     ),
                   ],
                 ),
-                Container(
-                  decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.pinkAccent.withValues(alpha: 0.5),
-                        blurRadius: 24,
-                        spreadRadius: 8,
-                      ),
-                    ],
-                ),
-                child: CircleAvatar(
-                  radius: 140,
-                  backgroundColor: Colors.pinkAccent,
-                  backgroundImage: AssetImage('assets/avatar.png'),
-                  ),
-                ),
               ],
             ),
           ),
           // About Me
-          Container(
-          )
+          SizedBox(
+            height: heightDevice/ 1.5,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                SizedBox(
+                  width: 500,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GradientText(
+                        tabs[1],
+                      ),
+                      SizedBox(height: 20),
+                      Text(
+                        "I am a full-stack software developer with a passion for creating beautiful and functional applications. I have experience in Flutter, Dart, JavaScript, and Python. I love learning new technologies and improving my skills.",
+                        style: TextStyle(
+                          fontSize: 18,
+                          height: 1.5,
+                        ),
+                      ),
+                      Text(
+                        "I Strive to write clean, maintainable, and efficient code. I am a team player and enjoy collaborating with others to create amazing products.",
+                        style: TextStyle(
+                          fontSize: 18,
+                          height: 1.5,
+                        ),
+                      ),
+                      SizedBox(height: 20),
+                      Row(
+                        children: List.generate(skills.length, (index) {
+                          return Container(
+                            margin: EdgeInsets.only(right: 10), // spacing between skill containers
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: Colors.pinkAccent,
+                                style: BorderStyle.solid,
+                                width: 2,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            padding: EdgeInsets.all(8),
+                            child: Text(
+                              skills[index],
+                              style: TextStyle(
+                                fontSize: 18,
+                                height: 1.5,
+                              ),
+                            ),
+                          );
+                        }),
+                      )
+                    ],
+                  ),
+                ),
+                Image.asset('assets/web.png', width: 400),
+              ],
+            )
+          ),
+          // Projects
+          SizedBox(
+            height: heightDevice / 1.3,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                GradientText(
+                  tabs[2],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: List.generate(projects.length, (index) {
+                    final project = projects[index];
+                    return Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Image.asset(project.imagePath, width: 300),
+                            SizedBox(height: 10),
+                            Text(
+                              project.title,
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              project.description,
+                              style: TextStyle(
+                                fontSize: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                )
+              ]
+            ),
+          ),
+          // Contact
+          SizedBox(
+            height: heightDevice,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                GradientText(tabs[3]),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        TextForm(
+                          heading: "First Name",
+                          width: (widthDevice / 1.5 - 15) / 2,
+                          hintText: "Please enter your first name",
+                        ),
+                        SizedBox(width: 15,),
+                        TextForm(
+                          heading: "Last Name",
+                          width: (widthDevice / 1.5 - 15) / 2,
+                          hintText: "Please enter your last name",
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 15,),
+                    Column(
+                      children: [
+                        TextForm(
+                          heading: "Email",
+                          width: widthDevice / 1.5,
+                          hintText: "Please enter your email address",
+                        ),
+                        SizedBox(height: 15,),
+                        TextForm(
+                          heading: "Message",
+                          width: widthDevice / 1.5,
+                          hintText: "Please enter your message",
+                          maxLine: 8,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ]
+            ),
+          ),
         ],
       ),
     );
