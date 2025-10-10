@@ -25,12 +25,12 @@ class MyApp extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          elevation: 10,
+          elevation: 10.0,
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: Color.fromARGB(255, 49, 41, 60),
           foregroundColor: Colors.white,
-          elevation: 0,
+          elevation: 0.0,
           titleTextStyle: TextStyle(
             color: Colors.white
           ),

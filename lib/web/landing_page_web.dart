@@ -57,11 +57,11 @@ class _LandingPageWebState extends State<LandingPageWeb> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             TabsWeb(title: tabs[0]),
-            SizedBox(width: 40),
+            SizedBox(width: 40.0),
             TabsWeb(title: tabs[1]),
-            SizedBox(width: 40),
+            SizedBox(width: 40.0),
             TabsWeb(title: tabs[2]),
-            SizedBox(width: 40),
+            SizedBox(width: 40.0),
             TabsWeb(title: tabs[3]),
           ],
         ),
@@ -86,12 +86,12 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                     // ],
                 ),
                 child: CircleAvatar(
-                  radius: 140,
+                  radius: 140.0,
                   backgroundColor: Colors.pinkAccent,
                   backgroundImage: AssetImage('assets/avatar.png'),
                   ),
                 ),
-                SizedBox(width: 80),
+                SizedBox(width: 80.0),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,15 +100,15 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                       decoration: BoxDecoration(
                         color: Colors.pinkAccent,
                         borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(20),
-                          topRight: Radius.circular(20),
-                          bottomRight: Radius.circular(20),
+                          topLeft: Radius.circular(20.0),
+                          topRight: Radius.circular(20.0),
+                          bottomRight: Radius.circular(20.0),
                         ),
                       ),
-                      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                      padding: EdgeInsets.symmetric(horizontal: 18.0, vertical: 10.0),
                       child: Text("Hello, I'm"),
                     ),
-                    SizedBox(height: 12),
+                    SizedBox(height: 12.0),
                     GradientText(
                       'Melissa Lin',
                     ),
@@ -118,27 +118,27 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                         return TypeWriterWithCursor(
                           text: value.text,
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: 24.0,
                             color: Colors.pinkAccent,
                           ),
                         );
                       }
                     ),
-                    SizedBox(height: 15),
+                    SizedBox(height: 15.0),
                     Row (
                       children: [
                         Icon(Icons.email, color: Colors.pinkAccent),
-                        SizedBox(width: 10),
+                        SizedBox(width: 10.0),
                         Text("melissa.linsc@gmail.com", style: TextStyle(
                           color: Colors.pinkAccent,
                         )),
                       ],
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 10.0),
                     Row (
                       children: [
                         Icon(Icons.location_pin, color: Colors.pinkAccent),
-                        SizedBox(width: 10),
+                        SizedBox(width: 10.0),
                         Text("Cornwall, United Kingdom", style: TextStyle(
                           color: Colors.pinkAccent,
                         )),
@@ -156,7 +156,7 @@ class _LandingPageWebState extends State<LandingPageWeb> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 SizedBox(
-                  width: 500,
+                  width: 500.0,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,39 +164,39 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                       GradientText(
                         tabs[1],
                       ),
-                      SizedBox(height: 20),
+                      SizedBox(height: 20.0),
                       Text(
                         "I am a full-stack software developer with a passion for creating beautiful and functional applications. I have experience in Flutter, Dart, JavaScript, and Python. I love learning new technologies and improving my skills.",
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 18.0,
                           height: 1.5,
                         ),
                       ),
                       Text(
                         "I Strive to write clean, maintainable, and efficient code. I am a team player and enjoy collaborating with others to create amazing products.",
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 18.0,
                           height: 1.5,
                         ),
                       ),
-                      SizedBox(height: 20),
+                      SizedBox(height: 20.0),
                       Row(
                         children: List.generate(skills.length, (index) {
                           return Container(
-                            margin: EdgeInsets.only(right: 10), // spacing between skill containers
+                            margin: EdgeInsets.only(right: 10.0),
                             decoration: BoxDecoration(
                               border: Border.all(
                                 color: Colors.pinkAccent,
                                 style: BorderStyle.solid,
-                                width: 2,
+                                width: 2.0,
                               ),
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(8.0),
                             ),
-                            padding: EdgeInsets.all(8),
+                            padding: EdgeInsets.all(8.0),
                             child: Text(
                               skills[index],
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 18.0,
                                 height: 1.5,
                               ),
                             ),
@@ -206,7 +206,7 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                     ],
                   ),
                 ),
-                Image.asset('assets/web.png', width: 400),
+                Image.asset('assets/web.png', width: 400.0),
               ],
             )
           ),
@@ -223,30 +223,12 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: List.generate(projects.length, (index) {
                     final project = projects[index];
-                    return Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Image.asset(project.imagePath, width: 300),
-                            SizedBox(height: 10),
-                            Text(
-                              project.title,
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              project.description,
-                              style: TextStyle(
-                                fontSize: 18,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    return ProjectCard(
+                      imagePath: project.imagePath,
+                      title: project.title,
+                      description: project.description,
+                      fit: BoxFit.contain,
+                      reverse: index % 2 == 0 ? true : false,
                     );
                   }),
                 )
@@ -271,7 +253,7 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                           width: (widthDevice / 1.5 - 15) / 2,
                           hintText: "Please enter your first name",
                         ),
-                        SizedBox(width: 15,),
+                        SizedBox(width: 15.0,),
                         TextForm(
                           heading: "Last Name",
                           width: (widthDevice / 1.5 - 15) / 2,
@@ -279,7 +261,7 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 15,),
+                    SizedBox(height: 15.0,),
                     Column(
                       children: [
                         TextForm(
@@ -287,12 +269,29 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                           width: widthDevice / 1.5,
                           hintText: "Please enter your email address",
                         ),
-                        SizedBox(height: 15,),
+                        SizedBox(height: 15.0),
                         TextForm(
                           heading: "Message",
                           width: widthDevice / 1.5,
                           hintText: "Please enter your message",
                           maxLine: 8,
+                        ),
+                        SizedBox(height: 30.0),
+                        MaterialButton(
+                          elevation: 20.0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                          height: 60.0,
+                          minWidth: 180.0,
+                          color: Colors.pinkAccent,
+                          child: Text("Submit", style: TextStyle(
+                            fontSize: 20.0,
+                            color: Colors.white,
+                          )),
+                          onPressed: () {
+
+                          },
                         ),
                       ],
                     ),

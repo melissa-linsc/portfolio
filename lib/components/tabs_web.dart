@@ -28,12 +28,12 @@ class _TabsWebState extends State<TabsWeb> {
         curve: Curves.bounceInOut,
         style: isSelected
           ? TextStyle(
-              fontSize: 22,
+              fontSize: 22.0,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             )
           : TextStyle(
-              fontSize: 20,
+              fontSize: 20.0,
               color: Colors.white,
             ),
         child: Text(widget.title),

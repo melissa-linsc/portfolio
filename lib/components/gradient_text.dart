@@ -15,7 +15,7 @@ class GradientText extends StatelessWidget {
             ),
         style = style ??
             const TextStyle(
-              fontSize: 70,
+              fontSize: 70.0,
               fontWeight: FontWeight.bold,
             );
 
