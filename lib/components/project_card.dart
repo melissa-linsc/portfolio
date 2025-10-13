@@ -4,10 +4,10 @@ class ProjectCard extends StatefulWidget {
   final String imagePath;
   final String title;
   final String description;
-  final fit;
-  final reverse;
+  final BoxFit fit;
+  final bool reverse;
 
-  const ProjectCard({super.key, required this.imagePath, required this.title, required this.description, this.fit, this.reverse});
+  const ProjectCard({super.key, required this.imagePath, required this.title, required this.description, required this.fit, this.reverse = false});
 
   @override
   State<ProjectCard> createState() => _ProjectCardState();

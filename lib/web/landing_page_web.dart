@@ -206,7 +206,7 @@ class _LandingPageWebState extends State<LandingPageWeb> {
                     ],
                   ),
                 ),
-                Image.asset('assets/web.png', width: 400.0),
+                Image.asset('assets/web.png', height: widthDevice / 1.7),
               ],
             )
           ),
